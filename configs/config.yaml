@@ -1,0 +1,88 @@
+# ============================================================================
+# Configuration Globale - Projet Détection Fraude
+# Auteur: BEUGNARE Benjamin
+# ============================================================================
+
+project:
+  name: "fraud-detection-project"
+  version: "1.0.0"
+  author: "BEUGNARE Benjamin"
+
+# Données
+data:
+  raw_path: "data/raw/creditcard.csv"
+  processed_path: "data/processed/features_enhanced.csv"
+  target_column: "Class"
+  
+# Feature Engineering
+features:
+  time_based: true
+  amount_based: true
+  interaction: true
+  polynomial: false
+  pca_components: null
+  
+# Modèles
+models:
+  output_dir: "models/"
+  best_model: "models/xgb_tuned_best.pkl"
+  scaler: "models/scaler.pkl"
+  features_list: "models/features_used.json"
+  threshold: "models/business_threshold.json"
+  
+  random_state: 42
+  test_size: 0.15
+  val_size: 0.15
+  
+  baseline:
+    - logistic_regression
+    - xgboost
+    - lightgbm
+    
+  tuning:
+    method: "optuna"
+    n_trials: 50
+    cv_folds: 3
+
+# Évaluation
+evaluation:
+  threshold_default: 0.5
+  correlation_threshold: 0.01
+  metrics:
+    - precision
+    - recall
+    - f1
+    - roc_auc
+    - average_precision
+
+# Business
+business:
+  cost_fp: 5          # Coût faux positif (€)
+  cost_fn: 100        # Coût faux négatif (€)
+  gain_tp: 100        # Gain fraude bloquée (€)
+  transactions_per_day: 50000
+  days_per_month: 30
+
+# Logging
+logging:
+  level: "INFO"
+  log_dir: "logs/"
+  log_file: "logs/fraud_detection.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# API
+api:
+  title: "Fraud Detection API"
+  description: "API de détection de fraude bancaire en temps réel"
+  version: "1.0.0"
+  host: "0.0.0.0"
+  port: 8001
+  debug: false
+  max_batch_size: 100
+  timeout_seconds: 30
+
+# Monitoring
+monitoring:
+  drift_threshold: 0.1
+  alert_email: "admin@example.com"
+  metrics_interval: 3600  # secondes

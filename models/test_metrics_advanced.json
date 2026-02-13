@@ -1,0 +1,9 @@
+{
+    "model": "XGBoost (Optuna)",
+    "threshold": 0.85,
+    "Precision": 0.90625,
+    "Recall": 0.7837837837837838,
+    "F1-Score": 0.8405797101449275,
+    "AUC-ROC": 0.9760496991082247,
+    "Avg Precision": 0.8234480429694797
+}

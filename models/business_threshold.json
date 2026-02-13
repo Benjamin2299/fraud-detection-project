@@ -1,0 +1,15 @@
+{
+    "threshold_profit": 0.38,
+    "threshold_f1": 0.85,
+    "cost_fp": 5,
+    "cost_fn": 100,
+    "profit_validation": 5230.0,
+    "profit_mensuel": 183633.34191615364,
+    "profit_annuel": 2203600.1029938436,
+    "details": {
+        "TP": 65,
+        "TN": 42638,
+        "FP": 9,
+        "FN": 9
+    }
+}

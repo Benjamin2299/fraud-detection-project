@@ -1,0 +1,5 @@
+{
+    "model": "XGBoost (Optuna)",
+    "threshold": 0.85,
+    "model_key": "xgb_tuned"
+}

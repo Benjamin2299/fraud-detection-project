@@ -1,0 +1,19 @@
+{
+    "total_transactions": 284807,
+    "n_features": 30,
+    "fraud_count": 492,
+    "normal_count": 284315,
+    "fraud_percentage": 0.1727,
+    "imbalance_ratio": 577.88,
+    "top_correlated_features": [
+        "V17",
+        "V14",
+        "V12",
+        "V10",
+        "V16"
+    ],
+    "amount_mean_normal": 88.29,
+    "amount_mean_fraud": 122.21,
+    "n_outliers_amount": 4076,
+    "data_duration_hours": 48.0
+}
